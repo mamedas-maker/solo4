@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="SOLO SYSTEM — персональная RPG-система продуктивности">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SOLO SYSTEM</title>
+<style>
+:root{color-scheme:dark;--bg:#080910;--panel:#111421;--panel2:#171b2b;--line:#303449;--blue:#5ba5ff;--purple:#ad7bff;--orange:#f0a64c;--money:#62d6a0;--red:#ff667d;--green:#62d6a0;--muted:#a6abc0}
+*{box-sizing:border-box}
+html,body{touch-action:manipulation;-ms-touch-action:manipulation;overscroll-behavior:none}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202044 0,transparent 55%),var(--bg);color:#f4f4fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,textarea,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer;border:1px solid #44445f;background:#20243a;color:#fff;border-radius:12px;padding:10px 13px}
+button.primary{background:linear-gradient(120deg,#285a9b,#7045a7);border-color:#7c7bd1}
+button.danger{border-color:#874052;color:#ff9bad}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.small-btn{padding:6px 12px;font-size:14px;min-width:36px;flex-shrink:0}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 18px}
+.brand{font-weight:900;letter-spacing:2px;font-size:23px}
+.brand span{color:var(--blue)}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#141827ed,#0f1220ed);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0005;overflow:hidden}
+.hero{text-align:center;border-color:#55427b;background:linear-gradient(145deg,#15172b,#101321)}
+h1{font-size:27px;margin:4px 0;color:#d9c4ff}
+h2{font-size:18px;margin:0 0 13px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.level{font-size:32px;font-weight:850;color:#fff}
+.rank-badge{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:20px;font-weight:800;font-size:15px;letter-spacing:1px;background:#2a1f3d;border:1px solid #7b5bb5;color:#e0c8ff}
+.bar{height:10px;background:#282c40;border-radius:20px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#171b2c;border:1px solid #30364e;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:23px;margin-top:3px}
+.attrs{display:grid;grid-template-columns:1fr;gap:8px}
+.attr{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#15192a;border:1px solid #34304f;border-radius:11px;gap:8px;min-width:0;overflow:hidden}
+.attr-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:480px;margin:0 auto;background:#0e111af2;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #2c3048;border-radius:28px;display:flex;justify-content:center;gap:4px;padding:6px;z-index:5;box-shadow:0 8px 28px #0008}
+.tabs button{flex:1;padding:10px 4px;font-size:11px;background:transparent;border:none;border-radius:22px;color:#aeb3c9;line-height:1.25}
+.tabs button.active{background:#25203a;color:#e3d5ff;box-shadow:0 0 0 1px #66518d55}
+.subtabs{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}
+.subtabs button{white-space:nowrap;font-size:12px;padding:8px 12px}
+.subtabs button.active{background:#382653;border-color:#9870c8;color:#f0e5ff}
+.cat-tabs{margin-bottom:2px}
+.cat-tabs button{font-weight:600;letter-spacing:.3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:grid;gap:9px}
+.task,.item{background:#171a29;border:1px solid #33374d;border-radius:13px;padding:12px}
+.task.done{opacity:.55}
+.task-title{font-weight:700}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:3px 8px;background:#29233e;color:#d7baff;margin:4px 4px 0 0}
+.tag.green{background:#15372e;color:#7fe0b5}
+.tag.red{background:#3a1c2a;color:#ff9bad}
+.tag.gold{background:#3a2a17;color:#ffd18c}
+.tag.purple{background:#2a1f3d;color:#d0b0ff}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px;padding:7px 10px}
+.field{display:grid;gap:5px}
+.field label{font-size:12px;color:#b9bdd0}
+.field input,.field textarea,.field select{width:100%;background:#0b0e19;border:1px solid #3a3e57;color:#fff;border-radius:10px;padding:10px;min-width:0}
+.field textarea{min-height:65px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid .full{grid-column:1/-1}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.money{color:var(--money);font-weight:800;font-size:23px}
+.notice{border-left:3px solid var(--purple);padding:9px 11px;background:#1a1728;border-radius:8px;color:#d8d1e8;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:22px 10px}
+.hidden{display:none!important}
+.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}
+.modal{width:min(100%,520px);max-height:88vh;overflow:auto;background:#111522;border:1px solid #5a4b7e;border-radius:18px;padding:17px}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#29213b;border:1px solid #8065ac;border-radius:12px;padding:10px 15px;z-index:20;box-shadow:0 8px 25px #0009}
+.footer{text-align:center;color:#6f748b;font-size:11px;margin-top:25px}
+.category-header{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--purple);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid #2e2a42;cursor:pointer;user-select:none}
+.category-header .arrow{display:inline-block;transition:transform .15s;margin-right:6px;font-size:10px}
+.category-header.open .arrow{transform:rotate(90deg)}
+.category-body{display:none;gap:9px}
+.category-body.open{display:grid}
+.version{font-size:10px;color:#555;margin-top:4px}
+.points-badge{display:inline-block;background:#2a1f3d;border:1px solid #7b5bb5;color:#e0c8ff;padding:6px 14px;border-radius:20px;font-weight:700;font-size:16px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}.attrs{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:repeat(3,1fr)}.formgrid .full{grid-column:1/-1}}
+.category-header.clickable{cursor:pointer}
+
+.task{position:relative;padding:14px 14px 12px;transition:border-color .15s,background .15s}
+.task:hover{border-color:#4a4568}
+.task.done{opacity:.5}
+.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.task-title{font-weight:700;font-size:15px;line-height:1.3}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0}
+.status-dot.active{background:var(--blue)}
+.status-dot.done{background:var(--green)}
+.status-dot.failed{background:var(--red)}
+.status-dot.late{background:var(--orange)}
+.task-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.task-foot{font-size:11px;color:var(--muted);margin-top:6px}
+.category-header{display:flex;align-items:center;gap:8px;padding:10px 4px 8px;margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--purple);border-bottom:1px solid #2e2a42}
+.category-header .count{margin-left:auto;font-weight:600;color:var(--muted);letter-spacing:0;font-size:11px}
+.subtabs{gap:6px;padding:4px 0 12px}
+.subtabs button{border-radius:20px;padding:7px 14px;font-size:12px;border:1px solid transparent}
+.subtabs button.active{background:#382653;border-color:#9870c8;color:#f0e5ff}
+.cat-tabs{margin-bottom:2px}
+.cat-tabs button{font-weight:600;letter-spacing:.3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="brand">SOLO <span>SYSTEM</span></div>
+    <div class="eyebrow">PERSONAL DEVELOPMENT PROTOCOL</div>
+    <div class="version">v17 · num keypad</div>
+  </div>
+  <button id="resetBtn" title="Сбросить демо-данные">↻</button>
+</header>
+<main id="app"></main>
+<div class="footer">Локальный прототип · данные хранятся на этом устройстве</div>
+</div>
+
+<nav class="tabs">
+  <button data-tab="profile" class="active">◈<br>Профиль</button>
+  <button data-tab="tasks">☷<br>Задания</button>
+  <button data-tab="shop">▣<br>Магазин</button>
+  <button data-tab="inventory">◇<br>Инвентарь</button>
+  <button data-tab="settings">⚙<br>Настройки</button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+
+// Запрет зума (double-tap / pinch)
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if(now - lastTouchEnd <= 300) e.preventDefault();
+  lastTouchEnd = now;
+}, {passive:false});
+
+const KEY = 'solo-system-v17';
+const RANKS = ['F','E','D','C','B','A','S','SS','SSS'];
+const ATTR_KEYS = ['strength','agility','stamina','perception','intellect'];
+const CATEGORIES = [
+  {id:'daily', name:'Ежедневные'},
+  {id:'main', name:'Основные'},
+  {id:'extra', name:'Дополнительные'},
+  {id:'hidden', name:'Скрытые'},
+  {id:'rank', name:'Задания на ранг'}
+];
+const catalog = [
+  {id:'guard',name:'Защита',icon:'🛡️',desc:'Защищает от одного штрафа за провал задания.',price:10000,kind:'shield',duration:null},
+  {id:'xp3',name:'Усилитель наград ×3',icon:'🧪',desc:'Умножает награды XP и денег на 3 в течение 3 дней.',price:100000,kind:'xp',mult:3,duration:72},
+  {id:'xp5',name:'Усилитель наград ×5',icon:'🔮',desc:'Умножает награды XP и денег на 5 в течение 30 дней.',price:1350000,kind:'xp',mult:5,duration:720},
+  {id:'stamina_drink',name:'Напиток истощения',icon:'🧃',desc:'Снижает Выносливость на 1 очко. Используй с осторожностью.',price:40000,kind:'stat_drain',stat:'stamina',amount:1}
+];
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+// «Игровой день» по Москве: граница смены — 01:00 МСК
+function moscowDayKey(){
+  const now = Date.now();
+  // текущие компоненты времени в МСК (UTC+3)
+  const msk = new Date(now + 3 * 3600 * 1000);
+  let y = msk.getUTCFullYear();
+  let m = msk.getUTCMonth();
+  let d = msk.getUTCDate();
+  const h = msk.getUTCHours();
+  // до 01:00 МСК ещё «вчерашний» игровой день
+  if(h < 1){
+    const prev = new Date(Date.UTC(y, m, d) - 86400000);
+    y = prev.getUTCFullYear();
+    m = prev.getUTCMonth();
+    d = prev.getUTCDate();
+  }
+  return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+
+function fresh(){
+  return {
+    name:'Игрок', level:1, xp:0, hp:100, maxHp:100, mp:0, money:0,
+    attrs:{strength:1,agility:1,stamina:1,perception:1,intellect:1},
+    attrPoints:0,
+    rank:'F', rankTrialPassed:false,
+    lastDailyReset: moscowDayKey(),
+    tasks:[], inventory:[], effects:[],
+    history:[{date:Date.now(),text:'Система инициализирована (v4).'}]
+  };
+}
+
+let state = load();
+let tab = 'profile';
+let taskFilter = 'active';
+let taskCategory = 'daily'; // активная категория заданий
+
+function load(){
+  try{
+    let data = JSON.parse(localStorage.getItem(KEY));
+    if(!data){
+      // миграция со старых ключей
+      for(const k of ['solo-system-v16','solo-system-v15','solo-system-v14','solo-system-v13','solo-system-v12','solo-system-v11','solo-system-v10','solo-system-v9','solo-system-v8','solo-system-v7','solo-system-v6','solo-system-v5','solo-system-v4','solo-system-v2','solo-system-v1']){
+        const old = JSON.parse(localStorage.getItem(k));
+        if(old){
+          data = old;
+          break;
+        }
+      }
+      if(!data) return fresh();
+    }
+    if(!data.rank) data.rank = 'F';
+    if(data.rankTrialPassed === undefined) data.rankTrialPassed = false;
+    if(data.attrPoints === undefined) data.attrPoints = 0;
+    if(!data.lastDailyReset) data.lastDailyReset = moscowDayKey();
+    if(data.money === undefined) data.money = 0;
+    delete data.settings;
+    return data;
+  }catch{return fresh()}
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function log(s){ state.history.unshift({date:Date.now(),text:s}); save(); }
+function money(n){ return new Intl.NumberFormat('ru-RU').format(n)+' $'; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function need(level){ return 1000+(level-1)*300; }
+function toast(s){
+  document.getElementById('toastRoot').innerHTML = `<div class="toast">${esc(s)}</div>`;
+  setTimeout(()=>document.getElementById('toastRoot').innerHTML='',2300);
+}
+function xpMultiplier(){
+  const e = state.effects.find(x=>x.kind==='xp'&&x.until>Date.now());
+  return e ? e.mult : 1;
+}
+function activeEffects(){
+  state.effects = state.effects.filter(e=>e.until>Date.now());
+  save();
+  return state.effects;
+}
+function totalAttrs(){ return Object.values(state.attrs).reduce((a,b)=>a+b,0); }
+
+// HP = 100 + (stamina-1)*26, Mana = (intellect-1)*9
+function syncDerived(){
+  const newMax = Math.max(1, 100 + Math.max(0, (state.attrs.stamina - 1) * 26));
+  const delta = newMax - (state.maxHp || 100);
+  state.maxHp = newMax;
+  if(delta > 0){
+    // при росте выносливости текущее HP тоже растёт
+    state.hp = Math.min(newMax, (state.hp || 0) + delta);
+  } else if(state.hp > newMax){
+    state.hp = newMax;
+  }
+  state.mp = Math.max(0, (state.attrs.intellect - 1) * 9);
+}
+
+function calculateRank(){
+  const lv = state.level;
+  if(lv >= 200) return 'SSS';
+  if(lv >= 150) return 'SS';
+  if(lv >= 125) return 'S';
+  if(lv >= 100) return 'A';
+  if(lv >= 70)  return 'B';
+  if(lv >= 50)  return 'C';
+  if(lv >= 20)  return 'D';
+  if(lv >= 10)  return 'E';
+  return 'F';
+}
+
+function updateRank(){
+  const newRank = calculateRank();
+  if(newRank !== state.rank){
+    const old = state.rank;
+    state.rank = newRank;
+    log(`Ранг изменён: ${old} → ${newRank}`);
+    if(RANKS.indexOf(newRank) > RANKS.indexOf(old)){
+      state.rankTrialPassed = false;
+    }
+  }
+}
+
+function addXp(n){
+  const gain = Math.max(0, Number(n)||0) * xpMultiplier();
+  state.xp += gain;
+  let ups = 0;
+  while(state.xp >= need(state.level)){
+    state.xp -= need(state.level);
+    state.level++;
+    state.attrPoints = (state.attrPoints||0) + 5;
+    ups++;
+  }
+  if(ups) syncDerived();
+  updateRank();
+  log(`Получено ${gain} XP${ups?`. Новый уровень: ${state.level} (+${ups*5} очк. характеристик)`:''}.`);
+  return {gain, ups};
+}
+
+// Сброс ежедневных заданий на новый день
+function resetDailiesIfNeeded(){
+  const day = moscowDayKey(); // смена дня в 01:00 МСК
+  if(state.lastDailyReset === day) return;
+  let count = 0;
+  state.tasks.forEach(t=>{
+    const isDailyCat = (t.category||'') === 'daily';
+    const isRecDaily = t.recurring === 'daily';
+    if((isDailyCat || isRecDaily) && t.status !== 'active'){
+      t.status = 'active';
+      delete t.completedAt;
+      count++;
+    }
+    // weekly: reset if completed 7+ days ago
+    if(t.recurring === 'weekly' && t.status !== 'active' && t.completedAt){
+      const days = (Date.now() - t.completedAt) / 86400000;
+      if(days >= 7){
+        t.status = 'active';
+        delete t.completedAt;
+        count++;
+      }
+    }
+  });
+  state.lastDailyReset = day;
+  if(count) log(`Новый день (МСК 01:00): обновлено заданий — ${count}.`);
+  save();
+}
+
+// Случайное снятие очков характеристик
+function applyAttrPenalty(n){
+  n = Math.max(0, Math.floor(n)||0);
+  if(n<=0) return;
+  const keys = ATTR_KEYS.filter(k => state.attrs[k] > 0);
+  if(!keys.length) return;
+  let left = n;
+  const removed = {};
+  while(left > 0 && keys.length){
+    const k = keys[Math.floor(Math.random()*keys.length)];
+    if(state.attrs[k] > 0){
+      state.attrs[k]--;
+      removed[k] = (removed[k]||0)+1;
+      left--;
+      if(state.attrs[k] <= 0){
+        const idx = keys.indexOf(k);
+        if(idx>=0) keys.splice(idx,1);
+      }
+    } else {
+      const idx = keys.indexOf(k);
+      if(idx>=0) keys.splice(idx,1);
+    }
+  }
+  syncDerived();
+  const parts = Object.entries(removed).map(([k,v])=>`${attrNames[k][1]} −${v}`);
+  if(parts.length) log(`Штраф характеристик: ${parts.join(', ')}.`);
+}
+
+const attrNames = {
+  strength:['💪','Сила'],
+  agility:['👟','Ловкость'],
+  stamina:['💙','Выносливость'],
+  perception:['👁️','Восприятие'],
+  intellect:['📱','Интеллект']
+};
+const categoryNames = Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name]));
+
+function render(){
+  activeEffects();
+  resetDailiesIfNeeded();
+  syncDerived();
+  updateRank();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  let html = '';
+  if(tab==='profile') html = profile();
+  if(tab==='tasks') html = tasks();
+  if(tab==='shop') html = shop();
+  if(tab==='inventory') html = inventory();
+  if(tab==='settings') html = settings();
+  document.getElementById('app').innerHTML = html;
+  bind();
+}
+
+function profile(){
+  const req = need(state.level);
+  const pct = Math.min(100, state.xp/req*100);
+  return `
+<section class="panel hero">
+  <div class="eyebrow">PLAYER STATUS</div>
+  <h1>${esc(state.name)}</h1>
+  <div class="level">LEVEL ${state.level}</div>
+  <div class="rank-badge">RANK ${state.rank}</div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row small"><span>${state.xp} XP</span><span>${req} XP до уровня ${state.level+1}</span></div>
+</section>
+<div class="stats">
+  <div class="stat"><span>❤️ Здоровье</span><b style="color:var(--red)">${state.hp}</b></div>
+  <div class="stat"><span>🔷 Мана</span><b style="color:var(--blue)">${state.mp}</b></div>
+  <div class="stat"><span>💵 Баланс</span><b style="color:var(--money);font-size:20px">${money(state.money)}</b></div>
+  <div class="stat"><span>✨ Множитель наград</span><b style="color:var(--purple)">×${xpMultiplier()}</b></div>
+</div>
+<section class="panel">
+  <h2>Характеристики</h2>
+  <div class="attrs">
+    ${Object.entries(attrNames).map(([k,v])=>`
+      <div class="attr">
+        <span>${v[0]} ${v[1]}</span>
+        <div class="attr-controls">
+          <b style="color:var(--purple)">${state.attrs[k]}</b>
+          <button class="small-btn primary" data-spend="${k}" ${(state.attrPoints||0)<1?'disabled':''}>+</button>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+  
+</section>
+<section class="panel">
+  <div class="sectionhead">
+    <h2>Доступные очки</h2>
+    <span class="points-badge">${state.attrPoints||0}</span>
+  </div>
+  <p class="muted small">Очки получаются при повышении уровня и за выполнение заданий. Вкладывай их в характеристики кнопкой +.</p>
+</section>
+<section class="panel">
+  <h2>Активные эффекты</h2>
+  ${state.effects.length
+    ? state.effects.map(e=>`<div class="item row"><span>${e.icon} ${esc(e.name)}</span><b class="tag">${remaining(e.until)}</b></div>`).join('')
+    : '<div class="empty">Нет активных эффектов</div>'}
+</section>`;
+}
+
+function remaining(t){
+  const h = Math.max(0, Math.ceil((t-Date.now())/3600000));
+  return h>=24 ? `${Math.ceil(h/24)} дн.` : `${h} ч.`;
+}
+
+function tasks(){
+  const labels = {active:'Активные', done:'Выполненные', failed:'Проваленные', all:'Все'};
+  const list = state.tasks.filter(t => {
+    if((t.category||'main') !== taskCategory) return false;
+    // ежедневные и повторяющиеся: показываем все статусы, чтобы выполненные не пропадали до сброса
+    if(taskCategory === 'daily' || t.recurring === 'daily') return true;
+    return taskFilter === 'all' ? true : t.status === taskFilter;
+  });
+  return `
+<div class="sectionhead">
+  <div><h1 style="margin:0">Задания</h1></div>
+  <button class="primary" id="newTask">＋ Создать</button>
+</div>
+<div class="subtabs cat-tabs">
+  ${CATEGORIES.map(c=>{
+    const n = state.tasks.filter(t => (t.category||'main')===c.id).length;
+    return `<button data-task-cat="${c.id}" class="${taskCategory===c.id?'active':''}">${c.name}${n?` (${n})`:''}</button>`;
+  }).join('')}
+</div>
+<div class="subtabs">
+  ${Object.entries(labels).map(([k,v])=>{
+    const n = state.tasks.filter(t => (t.category||'main')===taskCategory && (k==='all'?true:t.status===k)).length;
+    return `<button data-task-filter="${k}" class="${taskFilter===k?'active':''}">${v} (${n})</button>`;
+  }).join('')}
+</div>
+<section class="panel">
+  <div class="stack">
+    ${list.length ? list.map(taskCard).join('') : '<div class="empty">Нет заданий в этой категории</div>'}
+  </div>
+</section>`;
+}
+
+function taskCard(t){
+  const late = t.deadline && Date.now()>t.deadline && t.status==='active';
+  const st = t.status==='done'?'done':t.status==='failed'?'failed':late?'late':'active';
+  const stLabel = t.status==='done'?'Выполнено':t.status==='failed'?'Провалено':late?'Просрочено':'Активно';
+  return `
+<article class="task ${t.status==='done'?'done':''}">
+  <div class="task-top">
+    <div class="task-title"><span class="status-dot ${st}"></span>${esc(t.title)}</div>
+    <span class="tag ${t.status==='done'?'green':t.status==='failed'?'red':''}">${stLabel}</span>
+  </div>
+  ${t.desc?`<p class="muted small" style="margin:0 0 4px">${esc(t.desc)}</p>`:''}
+  <div class="task-meta">
+    <span class="tag">+${t.xp||0} XP</span>
+    ${t.money?`<span class="tag gold">+${t.money} $</span>`:''}
+    ${t.attrReward?`<span class="tag green">+${t.attrReward} очк.</span>`:''}
+    ${t.penaltyMoney?`<span class="tag red">−${t.penaltyMoney} $</span>`:''}
+    ${t.penaltyAttrs?`<span class="tag red">−${t.penaltyAttrs} характ.</span>`:''}
+    ${t.recurring&&t.recurring!=='none'?`<span class="tag purple">↻ ${t.recurring==='daily'?'день':'неделя'}</span>`:''}
+  </div>
+  ${t.deadline?`<div class="task-foot">${new Date(t.deadline).toLocaleString('ru-RU')}</div>`:''}
+  <div class="actions">
+    ${t.status==='active'?`
+      <button class="primary" data-done="${t.id}">✓ Выполнить</button>
+      <button data-fail="${t.id}" class="danger">Провал</button>
+      <button data-edit="${t.id}">Изменить</button>`:''}
+    <button data-delete="${t.id}" class="danger">Удалить</button>
+  </div>
+</article>`;
+}
+
+function shop(){
+  return `
+<div class="eyebrow">SYSTEM EXCHANGE</div>
+<div class="sectionhead" style="margin-bottom:6px"><h1 style="margin:0">Магазин</h1><div class="money">${money(state.money)}</div></div>
+<div class="stack" style="margin-top:18px">
+  ${catalog.map(x=>`
+    <article class="item">
+      <div class="row">
+        <div style="font-size:27px">${x.icon}</div>
+        <div style="flex:1"><h3>${x.name}</h3><div class="muted small">${x.desc}</div></div>
+        <b style="color:var(--money)">${money(x.price)}</b>
+      </div>
+      <div class="actions">
+        <button class="primary" data-buy="${x.id}" ${state.money<x.price?'disabled':''}>Купить</button>
+      </div>
+    </article>`).join('')}
+</div>`;
+}
+
+function inventory(){
+  return `
+<div class="eyebrow">ITEM STORAGE</div>
+<h1>Инвентарь</h1>
+
+<div class="stack">
+  ${state.inventory.length
+    ? state.inventory.map((x,i)=>`
+      <article class="item">
+        <div class="row">
+          <div style="font-size:25px">${x.icon}</div>
+          <div style="flex:1"><h3>${esc(x.name)}</h3><div class="muted small">${esc(x.desc)}</div></div>
+          <span class="tag">×${x.count||1}</span>
+        </div>
+        <div class="actions">
+          <button class="primary" data-use="${i}" ${x.kind==='cosmetic'?'disabled':''}>
+            ${x.kind==='cosmetic'?'Только отметка покупки':'Активировать'}
+          </button>
+        </div>
+      </article>`).join('')
+    : '<div class="panel empty">Инвентарь пуст. Загляни в магазин.</div>'}
+</div>`;
+}
+
+function settings(){
+  return `
+<div class="eyebrow">SYSTEM CONFIGURATION</div>
+<h1>Настройки</h1>
+<section class="panel">
+  <h2>Профиль персонажа</h2>
+  <div class="field"><label>Имя игрока</label>
+    <input id="playerName" maxlength="40" value="${esc(state.name)}">
+  </div>
+  <div class="actions">
+    <button class="primary" id="saveName">Сохранить имя</button>
+    <button class="primary" id="editProfileBtn">✎ Редактирование</button>
+  </div>
+</section>
+<section class="panel">
+  <h2>Резервная копия</h2>
+  <p class="muted small" style="margin:0 0 12px">Сохрани файл у себя — так прогресс не потеряется, если браузер очистит данные.</p>
+  <div class="actions">
+    <button class="primary" id="exportSave">↓ Скачать сохранение</button>
+    <button id="importSaveBtn">↑ Загрузить сохранение</button>
+  </div>
+  <input type="file" id="importSaveFile" accept="application/json,.json" class="hidden">
+</section>
+<section class="panel">
+  <h2>Данные приложения</h2>
+  <button class="danger" id="resetAll">Сбросить демо-данные</button>
+</section>`;
+}
+
+function history(){
+  return `
+<div class="eyebrow">SYSTEM LOG</div>
+<h1>История</h1>
+<div class="stack">
+  ${state.history.length
+    ? state.history.map(h=>`
+      <article class="item">
+        <div class="muted small">${new Date(h.date).toLocaleString('ru-RU')}</div>
+        ${esc(h.text)}
+      </article>`).join('')
+    : '<div class="empty">Записей пока нет.</div>'}
+</div>`;
+}
+
+function openEditProfile(){
+  document.getElementById('modalRoot').innerHTML = `
+<div class="modalback" id="back">
+  <div class="modal">
+    <div class="sectionhead"><h2>Редактирование профиля</h2><button id="closeModal">✕</button></div>
+    <p class="muted small" style="margin-bottom:12px">Можно вручную задать любые значения — удобно при переносе прогресса.</p>
+    <form id="editForm">
+      <div class="formgrid">
+        <div class="field full"><label>Имя</label><input name="name" maxlength="40" value="${esc(state.name)}" required></div>
+        <div class="field"><label>Уровень</label><input name="level" type="number" min="1" value="${state.level}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Текущий XP</label><input name="xp" type="number" min="0" value="${state.xp}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Текущее HP</label><input name="hp" type="number" min="0" value="${state.hp}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Баланс ($)</label><input name="money" type="number" min="0" value="${state.money}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Доступные очки</label><input name="attrPoints" type="number" min="0" value="${state.attrPoints||0}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Ранг</label>
+          <select name="rank">${RANKS.map(r=>`<option value="${r}" ${state.rank===r?'selected':''}>${r}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Испытание ранга</label>
+          <select name="rankTrialPassed">
+            <option value="false" ${!state.rankTrialPassed?'selected':''}>Не пройдено</option>
+            <option value="true" ${state.rankTrialPassed?'selected':''}>Пройдено</option>
+          </select>
+        </div>
+        <div class="field"><label>💪 Сила</label><input name="strength" type="number" min="0" value="${state.attrs.strength}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>👟 Ловкость</label><input name="agility" type="number" min="0" value="${state.attrs.agility}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>💙 Выносливость</label><input name="stamina" type="number" min="0" value="${state.attrs.stamina}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>👁️ Восприятие</label><input name="perception" type="number" min="0" value="${state.attrs.perception}" required inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>📱 Интеллект</label><input name="intellect" type="number" min="0" value="${state.attrs.intellect}" required inputmode="numeric" pattern="[0-9]*"></div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="primary" type="submit">Сохранить изменения</button>
+      </div>
+    </form>
+  </div>
+</div>`;
+  document.getElementById('closeModal').onclick = closeModal;
+  document.getElementById('back').onclick = e => { if(e.target.id==='back') closeModal(); };
+  document.getElementById('editForm').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    state.name = f.get('name').trim() || state.name;
+    state.level = Math.max(1, +f.get('level')||1);
+    state.xp = Math.max(0, +f.get('xp')||0);
+    state.hp = Math.max(0, +f.get('hp')||0);
+    state.money = Math.max(0, +f.get('money')||0);
+    state.attrPoints = Math.max(0, +f.get('attrPoints')||0);
+    state.rank = f.get('rank') || 'F';
+    state.rankTrialPassed = f.get('rankTrialPassed') === 'true';
+    state.attrs.strength = Math.max(0, +f.get('strength')||0);
+    state.attrs.agility = Math.max(0, +f.get('agility')||0);
+    state.attrs.stamina = Math.max(0, +f.get('stamina')||0);
+    state.attrs.perception = Math.max(0, +f.get('perception')||0);
+    state.attrs.intellect = Math.max(0, +f.get('intellect')||0);
+    syncDerived();
+    log('Профиль отредактирован вручную.');
+    closeModal();
+    render();
+    toast('Профиль обновлён');
+  };
+}
+
+function openTask(t){
+  const catOptions = CATEGORIES.map(c=>
+    `<option value="${c.id}" ${(t?.category||taskCategory||'main')===c.id?'selected':''}>${c.name}</option>`
+  ).join('');
+  document.getElementById('modalRoot').innerHTML = `
+<div class="modalback" id="back">
+  <div class="modal">
+    <div class="sectionhead"><h2>${t?'Изменить задание':'Новое задание'}</h2><button id="closeModal">✕</button></div>
+    <form id="taskForm">
+      <div class="formgrid">
+        <div class="field full"><label>Название *</label><input name="title" required maxlength="80" value="${esc(t?.title||'')}"></div>
+        <div class="field full"><label>Описание</label><textarea name="desc">${esc(t?.desc||'')}</textarea></div>
+        <div class="field full"><label>Категория</label><select name="category">${catOptions}</select></div>
+        <div class="field"><label>Награда XP</label><input name="xp" type="number" min="0" value="${t?.xp??100}" inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Награда деньгами ($)</label><input name="money" type="number" min="0" value="${t?.money??0}" inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Награда очками характеристик</label><input name="attrReward" type="number" min="0" value="${t?.attrReward??0}" inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Штраф $</label><input name="penaltyMoney" type="number" min="0" value="${t?.penaltyMoney??0}" inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field"><label>Штраф очками характеристик</label><input name="penaltyAttrs" type="number" min="0" value="${t?.penaltyAttrs??0}" inputmode="numeric" pattern="[0-9]*"></div>
+        <div class="field full"><label>Штраф при провале (описание)</label><input name="penalty" value="${esc(t?.penalty||'')}"></div>
+        <div class="field"><label>Срок</label>
+          <input name="deadline" type="datetime-local" value="${t?.deadline?new Date(t.deadline-(Date.now()%60000)).toISOString().slice(0,16):''}">
+        </div>
+        <div class="field full"><label>После истечения срока</label>
+          <select name="deadlineMode">
+            <option value="manual" ${t?.deadlineMode!=='auto'?'selected':''}>Оставить для ручного решения</option>
+            <option value="auto" ${t?.deadlineMode==='auto'?'selected':''}>Автоматически провалить</option>
+          </select>
+        </div>
+        <div class="field full"><label>Повтор</label>
+          <select name="recurring">
+            <option value="none" ${!t?.recurring||t?.recurring==='none'?'selected':''}>Без повтора</option>
+            <option value="daily" ${t?.recurring==='daily'?'selected':''}>Каждый день</option>
+            <option value="weekly" ${t?.recurring==='weekly'?'selected':''}>Каждую неделю</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions"><button class="primary" type="submit">Сохранить задание</button></div>
+    </form>
+  </div>
+</div>`;
+  document.getElementById('closeModal').onclick = closeModal;
+  document.getElementById('back').onclick = e => { if(e.target.id==='back') closeModal(); };
+  document.getElementById('taskForm').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const obj = {
+      id: t?.id || crypto.randomUUID(),
+      title: f.get('title').trim(),
+      desc: f.get('desc'),
+      category: f.get('category') || 'main',
+      xp: +f.get('xp')||0,
+      money: +f.get('money')||0,
+      attrReward: +f.get('attrReward')||0,
+      penaltyMoney: +f.get('penaltyMoney')||0,
+      penaltyAttrs: +f.get('penaltyAttrs')||0,
+      penalty: f.get('penalty'),
+      deadline: f.get('deadline') ? new Date(f.get('deadline')).getTime() : null,
+      deadlineMode: f.get('deadlineMode'),
+      recurring: f.get('recurring') || 'none',
+      status: t?.status || 'active'
+    };
+    if(t){
+      state.tasks = state.tasks.map(z=>z.id===t.id?obj:z);
+      log(`Изменено задание «${obj.title}».`);
+    } else {
+      state.tasks.unshift(obj);
+      log(`Создано задание «${obj.title}» [${categoryNames[obj.category]}].`);
+    }
+    closeModal();
+    render();
+  };
+}
+
+function closeModal(){ document.getElementById('modalRoot').innerHTML = ''; }
+
+function failTask(t){
+  if(!t || t.status!=='active') return;
+  const shield = state.inventory.findIndex(x=>x.kind==='shield');
+  const protectedByRest = state.effects.some(x=>x.kind==='rest'&&x.until>Date.now());
+  if(shield>=0){
+    const it = state.inventory[shield];
+    it.count--;
+    if(it.count<=0) state.inventory.splice(shield,1);
+    toast('Защита поглотила штраф');
+  } else if(!protectedByRest){
+    if(t.penaltyMoney){
+      state.money = Math.max(0, state.money - t.penaltyMoney);
+    }
+    if(t.penaltyAttrs){
+      applyAttrPenalty(t.penaltyAttrs);
+    }
+  }
+  t.status = 'failed';
+  log(`Задание «${t.title}» провалено${t.penalty?'. '+t.penalty:''}.`);
+  render();
+}
+
+function bind(){
+  document.querySelectorAll('[data-task-filter]').forEach(b=>{
+    b.onclick = ()=>{ taskFilter = b.dataset.taskFilter; render(); };
+  });
+  document.getElementById('saveName')?.addEventListener('click',()=>{
+    const n = document.getElementById('playerName').value.trim();
+    if(n){ state.name=n; log('Изменено имя персонажа.'); render(); }
+  });
+  document.getElementById('resetAll')?.addEventListener('click',()=>{
+    if(confirm('Сбросить весь локальный прогресс?')){
+      state = fresh(); save(); render(); toast('Прогресс сброшен');
+    }
+  });
+  document.getElementById('editProfileBtn')?.addEventListener('click', openEditProfile);
+
+  document.getElementById('exportSave')?.addEventListener('click', ()=>{
+    try{
+      const payload = {
+        app: 'SOLO-SYSTEM',
+        version: 14,
+        exportedAt: new Date().toISOString(),
+        state: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const stamp = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      a.href = url;
+      a.download = 'solo-system-save-'+stamp+'.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('Сохранение скачано');
+    }catch(err){
+      toast('Не удалось сохранить файл');
+    }
+  });
+
+  document.getElementById('importSaveBtn')?.addEventListener('click', ()=>{
+    document.getElementById('importSaveFile')?.click();
+  });
+  document.getElementById('importSaveFile')?.addEventListener('change', e=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const data = JSON.parse(reader.result);
+        const incoming = data.state || data;
+        if(!incoming || typeof incoming !== 'object' || !incoming.attrs){
+          toast('Файл не похож на сохранение SOLO SYSTEM');
+          return;
+        }
+        if(!confirm('Загрузить сохранение? Текущий прогресс будет заменён.')){
+          e.target.value = '';
+          return;
+        }
+        // normalize required fields
+        if(!incoming.rank) incoming.rank = 'F';
+        if(incoming.rankTrialPassed === undefined) incoming.rankTrialPassed = false;
+        if(incoming.attrPoints === undefined) incoming.attrPoints = 0;
+        if(!incoming.lastDailyReset) incoming.lastDailyReset = moscowDayKey();
+        if(incoming.money === undefined) incoming.money = 0;
+        if(!incoming.tasks) incoming.tasks = [];
+        if(!incoming.inventory) incoming.inventory = [];
+        if(!incoming.effects) incoming.effects = [];
+        if(!incoming.history) incoming.history = [];
+        incoming.history.unshift({date:Date.now(), text:'Прогресс восстановлен из файла сохранения.'});
+        state = incoming;
+        save();
+        render();
+        toast('Сохранение загружено');
+      }catch(err){
+        toast('Ошибка чтения файла');
+      }
+      e.target.value = '';
+    };
+    reader.onerror = ()=> toast('Не удалось прочитать файл');
+    reader.readAsText(file);
+  });
+
+  document.querySelectorAll('[data-task-cat]').forEach(b=>{
+    b.onclick = ()=>{ taskCategory = b.dataset.taskCat; render(); };
+  });
+
+  // Вложение очков в характеристики
+  document.querySelectorAll('[data-spend]').forEach(b=>{
+    const k = b.dataset.spend;
+    let holdTimer = null;
+    let holdInterval = null;
+    let spent = 0;
+    const spendOne = ()=>{
+      if((state.attrPoints||0) < 1){
+        stopHold();
+        b.disabled = true;
+        return false;
+      }
+      state.attrPoints--;
+      state.attrs[k]++;
+      spent++;
+      // live update without full re-render while holding
+      const badge = document.querySelector('.points-badge');
+      if(badge) badge.textContent = state.attrPoints;
+      const valEl = b.parentElement.querySelector('b');
+      if(valEl){
+        // keep purple style text as number only
+        valEl.childNodes[0].textContent = state.attrs[k];
+      }
+      return true;
+    };
+    const stopHold = ()=>{
+      if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+      if(holdInterval){ clearInterval(holdInterval); holdInterval = null; }
+      if(spent > 0){
+        syncDerived();
+        log(`Вложено ${spent} очк. в ${attrNames[k][1]}.`);
+        save();
+        toast(`${attrNames[k][1]} +${spent}`);
+        spent = 0;
+        render();
+      }
+    };
+    const startHold = e=>{
+      e.preventDefault();
+      spent = 0;
+      if(!spendOne()) return;
+      holdTimer = setTimeout(()=>{
+        holdInterval = setInterval(()=>{
+          if(!spendOne()) stopHold();
+        }, 90);
+      }, 350);
+    };
+    b.onpointerdown = startHold;
+    b.onpointerup = stopHold;
+    b.onpointerleave = stopHold;
+    b.onpointercancel = stopHold;
+    b.oncontextmenu = e => e.preventDefault();
+  });
+
+  document.getElementById('newTask')?.addEventListener('click',()=>openTask());
+  document.querySelectorAll('[data-edit]').forEach(b=>{
+    b.onclick = ()=>openTask(state.tasks.find(t=>t.id===b.dataset.edit));
+  });
+  document.querySelectorAll('[data-delete]').forEach(b=>{
+    b.onclick = ()=>{
+      if(confirm('Удалить задание?')){
+        state.tasks = state.tasks.filter(t=>t.id!==b.dataset.delete);
+        log('Задание удалено.');
+        render();
+      }
+    };
+  });
+  document.querySelectorAll('[data-done]').forEach(b=>{
+    b.onclick = ()=>{
+      const t = state.tasks.find(x=>x.id===b.dataset.done);
+      if(!t) return;
+      t.status = 'done';
+      if(t.recurring && t.recurring !== 'none') t.completedAt = Date.now();
+      const r = addXp(t.xp||0);
+      const moneyGain = t.money ? Math.round(t.money * xpMultiplier()) : 0;
+      if(moneyGain) state.money += moneyGain;
+      if(t.attrReward){
+        state.attrPoints = (state.attrPoints||0) + t.attrReward;
+      }
+      if(t.category==='rank'){
+        state.rankTrialPassed = true;
+        updateRank();
+      }
+      log(`Выполнено «${t.title}»: +${r.gain} XP${moneyGain?`, +${moneyGain} $`:''}${t.attrReward?`, +${t.attrReward} очк.`:''}.`);
+      toast(`Задание выполнено! +${r.gain} XP`);
+      render();
+    };
+  });
+  document.querySelectorAll('[data-fail]').forEach(b=>{
+    b.onclick = ()=>failTask(state.tasks.find(x=>x.id===b.dataset.fail));
+  });
+  document.querySelectorAll('[data-buy]').forEach(b=>{
+    b.onclick = ()=>{
+      const p = catalog.find(x=>x.id===b.dataset.buy);
+      if(state.money < p.price) return;
+      state.money -= p.price;
+      const old = state.inventory.find(x=>x.id===p.id);
+      if(old) old.count++;
+      else state.inventory.push({...p, count:1});
+      log(`Куплен предмет «${p.name}» за ${money(p.price)}.`);
+      toast('Покупка совершена');
+      render();
+    };
+  });
+  document.querySelectorAll('[data-use]').forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.use;
+      const p = state.inventory[i];
+      if(!p) return;
+      if(p.kind==='heal'){
+        state.hp = Math.min(state.maxHp, state.hp+p.amount);
+        consume(i);
+        log(`Использован предмет «${p.name}»: +${p.amount} HP.`);
+      } else if(p.kind==='xp'||p.kind==='rest'){
+        state.effects = state.effects.filter(e=>e.kind!==p.kind);
+        state.effects.push({kind:p.kind, mult:p.mult||1, until:Date.now()+p.duration*3600000, name:p.name, icon:p.icon});
+        consume(i);
+        log(`Активирован эффект «${p.name}» на ${p.duration} ч.`);
+      } else if(p.kind==='stat_drain'){
+        const stat = p.stat || 'stamina';
+        const amt = p.amount || 1;
+        if((state.attrs[stat]||0) > 0){
+          state.attrs[stat] = Math.max(0, state.attrs[stat] - amt);
+          consume(i);
+          syncDerived();
+          log(`Использован «${p.name}»: ${attrNames[stat]?attrNames[stat][1]:stat} −${amt}.`);
+          toast(`${attrNames[stat]?attrNames[stat][1]:stat} −${amt}`);
+        } else {
+          toast('Характеристика уже на минимуме');
+          return;
+        }
+      } else if(p.kind==='shield'){
+        toast('Защита будет применена при следующем штрафе');
+        return;
+      }
+      render();
+    };
+  });
+}
+
+function consume(i){
+  const p = state.inventory[i];
+  p.count--;
+  if(p.count<=0) state.inventory.splice(i,1);
+}
+
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick = ()=>{ tab = b.dataset.tab; render(); };
+});
+document.getElementById('resetBtn').onclick = ()=>{
+  if(confirm('Сбросить весь локальный прогресс? Это действие нельзя отменить.')){
+    state = fresh(); save(); render(); toast('Демо-прогресс сброшен');
+  }
+};
+
+function processDeadlines(){
+  let changed = false;
+  state.tasks.filter(t=>t.status==='active'&&t.deadline&&t.deadline<Date.now()&&t.deadlineMode==='auto')
+    .forEach(t=>{ failTask(t); changed=true; });
+  if(changed) save();
+}
+
+processDeadlines();
+render();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
